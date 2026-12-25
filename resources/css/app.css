@@ -12,3 +12,24 @@
     backdrop-filter: blur(4px);
     z-index: 1050;
 }
+.markdown-content h1,
+.markdown-content h2 {
+    margin-bottom: 1rem;
+    font-weight: bold;
+}
+
+.markdown-content p {
+    margin-bottom: 1rem;
+}
+
+.markdown-content blockquote {
+    border-left: 4px solid #0d6efd;
+    padding-left: 1rem;
+    color: #6c757d;
+}
+
+.markdown-content pre {
+    background: #f8f9fa;
+    padding: 1rem;
+    border-radius: 8px;
+}

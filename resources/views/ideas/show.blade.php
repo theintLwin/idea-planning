@@ -174,8 +174,9 @@
                                 About this idea
                             </h5>
 
-                            <p class="text-secondary lh-lg mb-0">
-                                {{ $idea->description }}
+                            <p class="text-secondary lh-lg mb-0 markdown-content">
+                                {!! $idea->formattedDescription !!}
+                                {{-- {!! $html !!} --}}
                             </p>
 
                         </section>

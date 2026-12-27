@@ -77,7 +77,7 @@
 
                             {{-- Idea Description --}}
                             <p class="card-text text-secondary mb-1">
-                                {{ Str::limit($idea->description, 120) }}
+                                {!! Str::limit($idea->formattedDescription, 120) !!}
                             </p>
 
                             {{-- Created Time --}}

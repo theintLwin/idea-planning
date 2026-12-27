@@ -42,12 +42,18 @@
                                     class="idea-cover"
                                     id="photo"
                                     style="width:200px; height:100px;"
+                                    formName="editIdea"
                                 >
                                 <button class="btn btn-outline-dark " form="delete-image-form">Remove Image</button>
                     </div>
                         
                     @endif
-                     <input label="Photo" name="photo" type="file" accept="image/" formName="editIdea" class="form-control form-control-lg mb-2" />
+                     <input label="Photo" name="photo" type="file" accept="image/" formName="editIdea" class="form-control form-control-lg mb-2 @error('photo', 'editIdea') is-invalid @enderror" />
+                     @error('photo','editIdea')
+                                    <div class="text-danger small mt-1 invalid-feedback">
+                                        {{ $message }}
+                                    </div>
+                    @enderror
                      {{-- end photo part --}}
                    <label for="IdeaStatus"
                                        class="form-label fw-semibold">

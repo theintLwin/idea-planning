@@ -145,10 +145,10 @@
                             {{ $message }}
                         </div>
                     @enderror                   
-
+                        {{-- || !$refs.linkInput.checkValidity() --}}
                         <button type="button" class="btn btn-outline-dark"
                                 @click="links.push(newLink.trim()); newLink = '' "
-                                :disabled="newLink.trim().length === 0 || !$refs.linkInput.checkValidity()"
+                                :disabled="newLink.trim().length === 0 "
                                 data-test="link-add-btn">
                             <i class="bi bi-plus-lg"></i>
                         </button>

@@ -31,17 +31,43 @@
 
                 <div class="d-flex gap-2">
                     @auth
-                        <a href ="{{ route('profile.edit') }}" type="submit" class="btn btn-outline-dark" >
-                             Edit Profile 
-                        </a>
+                        
+                        <li class="dropdown">
+                            <a
+                                class="nav-link dropdown-toggle"
+                                href="#"
+                                role="button"
+                                data-bs-toggle="dropdown"
+                                aria-expanded="false"
+                            >
+                                {{ Auth::user()->name }}
+                            </a>
 
-                        <form action="/logout" method="post">
+                            <ul class="dropdown-menu dropdown-menu-end">
+                                <li>
+                                    <a class="dropdown-item" href="{{ route('profile.edit') }}">
+                                        <i class="bi bi-person me-2"></i>
+                                        Edit Profile
+                                    </a>
+                                </li>
+
+                                <li><hr class="dropdown-divider"></li>
+
+                                <li>
+                                    
+                                        <button type="submit" class="dropdown-item" data-test = 'logout-btn' form="logoutForm" >
+                                            <i class="bi bi-box-arrow-right me-2"></i>
+                                            Logout
+                                        </button>
+                                    
+                                </li>
+                            </ul>
+                        </li>
+
+
+                        <form action="/logout" method="post" id="logoutForm">
                             @csrf
                             @method('delete')
-                            
-                            <button type="submit" class="btn btn-outline-primary" data-test = 'logout-btn'>
-                                Logout
-                            </button>
                         </form>
                     @endauth
 

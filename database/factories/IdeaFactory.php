@@ -19,12 +19,12 @@ class IdeaFactory extends Factory
     public function definition(): array
     {
         return [
-            'user_id' => User::factory(),
+            'user_id' => 1,
             'title' => $this->faker->sentence(),
-            'description' => $this->faker->paragraph(),
-            // 'status' => $this->faker->randomElement(['pending', 'in_progress', 'completed']),
-            'image_path' => $this->faker->imageUrl(),
-            'links' => [fake()->url()],
+            'description' => $this->faker->sentence(),
+            'status' => $this->faker->randomElement(['pending', 'in-progress', 'completed']),
+            // 'image_path' => $this->faker->imageUrl(),
+            'links' => [fake()->url()]
         ];
     }
 }

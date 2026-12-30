@@ -1,5 +1,6 @@
 <?php
 
+use App\Models\Team;
 use App\Models\User;
 use Illuminate\Database\Migrations\Migration;
 use Illuminate\Database\Schema\Blueprint;
@@ -20,6 +21,9 @@ return new class extends Migration
             $table->string('status')->default('pending');
             $table->string('image_path')->nullable();
             $table->json('links')->default('[]');
+            $table->foreignIdFor(Team::class,'team_id')->nullable()
+                                                        ->constrained('teams')
+                                                        ->nullOnDelete();
             $table->timestamps();
         });
     }

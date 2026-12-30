@@ -5,11 +5,14 @@
         data-bs-toggle="modal"
         data-bs-target="#{{ $for }}">
         
-        @if($label == 'Create Idea')
-        <i class='bi bi-plus-lg me-1'></i>
+        @if($label == 'Edit Idea' )
+                <i class='bi bi-pencil-square me-2'></i>
+
         @else
-        <i class='bi bi-pencil-square me-2'></i>
+                <i class='bi bi-plus-lg me-1'></i>
+
         @endif
+        
     {{ $label }}
 </button>
 

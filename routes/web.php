@@ -8,6 +8,7 @@ use App\Http\Controllers\IdeaController;
 use App\Http\Controllers\IdeaImageController;
 use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\StepController;
+use App\Http\Controllers\TeamController;
 use Illuminate\Contracts\View\Factory;
 use Illuminate\Support\Facades\Route;
 
@@ -33,4 +34,9 @@ Route::middleware('auth')->group(function (): void {
         ->name('steps.update');
     Route::get('profile', [ProfileController::class, 'edit'])->name('profile.edit');
     Route::patch('profile', [ProfileController::class, 'update'])->name('profile.update');
+
+    Route::get('/teams', [TeamController::class, 'index'])->name('teams.index');
+    Route::post('/teams',[ TeamController::class, 'store'])->name('teams.store');
+    Route::get('/teams/{team}', [TeamController::class, 'show'])
+    ->name('teams.show');
 });

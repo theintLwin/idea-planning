@@ -3,6 +3,7 @@
 namespace App\Models;
 
 use App\Enums\IdeaStatus;
+use App\Models\Team;
 use Database\Factories\IdeaFactory;
 use Illuminate\Database\Eloquent\Casts\AsArrayObject;
 use Illuminate\Database\Eloquent\Casts\Attribute;
@@ -55,5 +56,9 @@ class Idea extends Model
     public function formattedDescription(): Attribute
     {
         return Attribute::get(fn ($value, $attributes) => str($attributes['description'])->markdown());
+    }
+    public function team()
+    {
+        return $this->belongsTo(Team::class);
     }
 }

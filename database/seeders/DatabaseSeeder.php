@@ -3,6 +3,8 @@
 namespace Database\Seeders;
 
 use App\Models\User;
+use Database\Seeders\IdeaSeeder;
+use Database\Seeders\StepSeeder;
 use Illuminate\Database\Console\Seeds\WithoutModelEvents;
 use Illuminate\Database\Seeder;
 
@@ -18,8 +20,11 @@ class DatabaseSeeder extends Seeder
         // User::factory(10)->create();
 
         User::factory()->create([
-            'name' => 'Test User',
-            'email' => 'test@example.com',
+            'name' => 'Theint Lwin',
+            'email' => 'theint@gmail.com',
+            'password' => 'auau1234'
         ]);
+        $this->call(IdeaSeeder::class);
+       $this->call(StepSeeder::class);
     }
 }

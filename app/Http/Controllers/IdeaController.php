@@ -30,7 +30,7 @@ class IdeaController extends Controller
         $ideas = $user->ideas()
             ->latest()
             ->when($status, fn ($query, $status) => $query->where('status', $status))
-            ->paginate(3);
+            ->paginate(6);
 
         return view('ideas.index', [
             'ideas' => $ideas,

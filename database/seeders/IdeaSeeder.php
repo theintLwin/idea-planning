@@ -2,6 +2,7 @@
 
 namespace Database\Seeders;
 
+use App\Models\Idea;
 use Illuminate\Database\Seeder;
 
 class IdeaSeeder extends Seeder
@@ -11,6 +12,6 @@ class IdeaSeeder extends Seeder
      */
     public function run(): void
     {
-        //
+        Idea::factory(10)->create();
     }
 }

@@ -27,12 +27,19 @@
                     <li class="nav-item">
                         <a class="nav-link {{ request()->is('ideas*') ? 'active' : '' }}" href="/ideas">Ideas</a>
                     </li>
+                     <li class="nav-item">
+                            <a class="nav-link {{ request()->is('teams*') ? 'active' : '' }}"
+                            href="{{ route('teams.index') }}">
+                                My Teams
+                            </a>
+                    </li>
                 </ul>
+
 
                 <div class="d-flex gap-2">
                     @auth
                         
-                        <li class="dropdown">
+                        <li class="nav-item dropdown">
                             <a
                                 class="nav-link dropdown-toggle"
                                 href="#"
